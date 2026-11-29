@@ -35,12 +35,8 @@ jobs:
         if: runner.os != 'Windows'
         run: chmod +x gradlew
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
+      - name: Update Gradle Wrapper
+        run: ./gradlew wrapper --gradle-version 8.7
 
       - name: Build and test with Gradle Wrapper
-        run: ./gradlew build --warning-mode all
-        env:
-          GRADLE_OPTS: "-Dorg.gradle.java.installations.auto-detect=false"
+        run: ./gradlew build
