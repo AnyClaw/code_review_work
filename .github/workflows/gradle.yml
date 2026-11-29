@@ -19,7 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
-        java-version: [ '11', '14', '17' ]
+        # Заменили 13 и 14 на LTS версии 21 (так как 13 и 14 удалены из GitHub)
+        java-version: [ '11', '17', '21' ] 
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -35,8 +36,10 @@ jobs:
         if: runner.os != 'Windows'
         run: chmod +x gradlew
 
-      - name: Update Gradle Wrapper
-        run: ./gradlew wrapper --gradle-version 8.7
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Build and test with Gradle Wrapper
         run: ./gradlew build
