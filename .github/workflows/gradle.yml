@@ -5,14 +5,15 @@ on:
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '30 12 * * 3'
-    - cron: '0 22 * * 5'
+    - cron: '30 12 * * 3'  
+    - cron: '0 22 * * 5'    
 permissions:
   contents: read
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
         java: [ '11', '13', '17' ]
@@ -25,7 +26,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           java-version: ${{ matrix.java }}
-          distribution: 'temurin'
+          distribution: 'zulu'
 
       - uses: gradle/actions/setup-gradle@v6
 
